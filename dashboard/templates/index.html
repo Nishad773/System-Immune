@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Government ML Recovery Portal</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo h1 {
+            margin: 0;
+            color: #2c3e50;
+        }
+        
+        .ai-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+        
+        .status-panel {
+            display: flex;
+            gap: 20px;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .status-item {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .status-value {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .status-healthy { color: #27ae60; }
+        .status-recovering { color: #f39c12; }
+        .status-down { color: #e74c3c; }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .service-card {
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .ml-learning {
+            background: #e8f4fd;
+            border: 1px solid #2196f3;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .ml-learning h3 {
+            color: #2196f3;
+            margin-top: 0;
+        }
+        
+        .learning-progress {
+            background: #ddd;
+            height: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+        
+        .learning-progress-bar {
+            background: linear-gradient(90deg, #2196f3, #21cbf3);
+            height: 100%;
+            transition: width 0.5s;
+        }
+        
+        .dashboard-link {
+            display: inline-block;
+            background: #2196f3;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: background 0.3s;
+        }
+        
+        .dashboard-link:hover {
+            background: #1976d2;
+        }
+        
+        footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            text-align: center;
+            color: #666;
+        }
+        
+        .ai-components {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .ai-chip {
+            background: #e3f2fd;
+            border: 1px solid #bbdefb;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            color: #1976d2;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <h1>🏛️ Government Portal</h1>
+                <span class="ai-badge">🤖 Real ML Auto-Recovery</span>
+            </div>
+            <div>
+                <span id="liveStatus" class="status-value">—</span>
+            </div>
+        </div>
+        
+        
+        
+        
+        
+        <h2>Available Services</h2>
+        
+        <div class="services-grid">
+            {% if services %}
+                {% for service in services %}
+                <div class="service-card">
+                    <h3>{{ service.name }}</h3>
+                    <p>Status: <strong class="status-healthy">{{ service.status }}</strong></p>
+                    <p>Wait Time: {{ service.wait_time }}</p>
+                    <button onclick="accessService('{{ service.name }}')">Access Service</button>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="ml-learning" style="grid-column: 1 / -1;">
+                    <h3>⚠️ Service Temporarily Unavailable</h3>
+                    <p><strong>Real ML Auto-Recovery in progress...</strong></p>
+                    <p>The system is learning from this failure to improve future recovery times.</p>
+                    <div class="learning-progress">
+                        <div class="learning-progress-bar" style="width: 60%"></div>
+                    </div>
+                    <p><em>This is not a bug - it's ML learning in action!</em></p>
+                </div>
+            {% endif %}
+        </div>
+        
+        <div style="text-align: center; margin: 30px 0;">
+            <a href="http://localhost:8501" target="_blank" class="dashboard-link">
+                🎮 Open ML Dashboard
+            </a>
+            <p><small>Monitor real ML learning, inject failures, see predictions</small></p>
+        </div>
+        
+        <nav style="margin: 30px 0; text-align: center;">
+            <a href="/">Home</a> | 
+            <a href="/services">Services</a> | 
+            <a href="/data">Citizen Data</a> | 
+            <a href="http://localhost:8501" target="_blank">ML Dashboard</a>
+        </nav>
+        
+        <footer>
+            <p>🤖 <strong>Real ML Recovery System</strong> | scikit-learn + RL | Learning from failures</p>
+            <p>System Status: <span id="footerStatus">—</span> | Last Update: <span id="updateTime">—</span></p>
+        </footer>
+    </div>
+    
+    <script>
+    function updateStatus() {
+        fetch('/api/status')
+            .then(res => res.json())
+            .then(data => {
+                const db = data.database;
+                const ml = data.ml;
+                
+                // Update status indicators
+                document.getElementById('latencyValue').textContent = db.latency;
+                document.getElementById('errorRate').textContent = db.error_rate;
+                
+                // System status
+                let statusText, statusClass;
+                if (db.healthy) {
+                    statusText = '✅ Healthy';
+                    statusClass = 'status-healthy';
+                } else if (db.recovery_in_progress) {
+                    statusText = '🔄 ML Recovery';
+                    statusClass = 'status-recovering';
+                } else {
+                    statusText = '❌ Down';
+                    statusClass = 'status-down';
+                }
+                
+                document.getElementById('systemStatus').textContent = statusText;
+                document.getElementById('systemStatus').className = `status-value ${statusClass}`;
+                document.getElementById('liveStatus').textContent = statusText;
+                document.getElementById('footerStatus').textContent = statusText;
+                
+                // AI Learning info
+                if (ml && ml.overall_stage) {
+                    document.getElementById('aiLearning').textContent = ml.overall_stage.split(' - ')[0];
+                    
+                    // Update learning progress
+                    const total = ml.total_ai_learning || 0;
+                    const progress = Math.min(100, total);
+                    document.getElementById('learningProgress').textContent = `${progress}%`;
+                    document.getElementById('learningBar').style.width = `${progress}%`;
+                }
+                
+                // Update time
+                document.getElementById('updateTime').textContent = new Date().toLocaleTimeString();
+            })
+            .catch(err => {
+                console.error('Status update failed:', err);
+                document.getElementById('systemStatus').textContent = '❌ Offline';
+                document.getElementById('systemStatus').className = 'status-value status-down';
+            });
+    }
+    
+    function accessService(serviceName) {
+        alert(`Accessing ${serviceName}...\n\nThis is a demonstration of the Government Portal with Real ML recovery.\n\nActual systems would redirect to the service interface.`);
+    }
+    
+    // Initial update
+    updateStatus();
+    
+    // Update every 3 seconds
+    setInterval(updateStatus, 3000);
+    </script>
+</body>
+</html>

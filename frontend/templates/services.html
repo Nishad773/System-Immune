@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Government Services</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background: #f5f5f5; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 20px; border-radius: 10px; }
+        .service-detail { border: 1px solid #ddd; margin: 15px 0; padding: 15px; border-radius: 5px; }
+        .back-button { background: #6c757d; color: white; padding: 8px 15px; text-decoration: none; border-radius: 5px; }
+        .ml-notice { background: #fff3cd; padding: 20px; border-radius: 5px; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/" class="back-button">← Back to Portal</a>
+        <h1>Government Services</h1>
+        
+        {% if services %}
+            {% for service in services %}
+            <div class="service-detail">
+                <h3>{{ service.name }}</h3>
+                <p><strong>Status:</strong> {{ service.status }}</p>
+                <p><strong>Wait Time:</strong> {{ service.wait_time }}</p>
+                <button onclick="alert('Accessing {{ service.name }}')">Access Service</button>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="ml-notice">
+                <h3>🤖 ML Auto-Recovery Active</h3>
+                <p>Services are temporarily unavailable while ML recovers the system.</p>
+                <p><em>Page will refresh automatically...</em></p>
+            </div>
+            <script>
+                setTimeout(() => location.reload(), 3000);
+            </script>
+        {% endif %}
+    </div>
+</body>
+</html>

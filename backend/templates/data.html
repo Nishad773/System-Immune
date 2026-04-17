@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Citizen Data - ML Protected</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f5f7fa;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .back-button {
+            display: inline-block;
+            background: #6c757d;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-bottom: 20px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        th {
+            background: #f8f9fa;
+            font-weight: bold;
+        }
+        
+        .ml-protection {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        
+        .data-unavailable {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 30px;
+            border-radius: 5px;
+            text-align: center;
+            margin: 30px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/" class="back-button">← Back to Portal</a>
+        <h1>Citizen Records</h1>
+        
+        <div class="ml-protection">
+            <p><strong>🔒 ML-Protected Data Access</strong></p>
+            <p>This data is protected by machine learning systems that:</p>
+            <ul>
+                <li>Monitor access patterns for anomalies</li>
+                <li>Auto-recover from database failures</li>
+                <li>Learn optimal recovery strategies</li>
+                <li>Predict and prevent potential issues</li>
+            </ul>
+        </div>
+        
+        {% if records %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Service</th>
+                    <th>Status</th>
+                    <th>Last Updated</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in records %}
+                <tr>
+                    <td>{{ record.id }}</td>
+                    <td>{{ record.name }}</td>
+                    <td>{{ record.service }}</td>
+                    <td>{{ record.status }}</td>
+                    <td>Just now</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <p style="text-align: center; color: #666; margin-top: 30px;">
+            <small>Showing sample data. Real system would show actual citizen records.</small>
+        </p>
+        {% else %}
+        <div class="data-unavailable">
+            <h3>📊 Data Currently Unavailable</h3>
+            <p><strong>Real ML Recovery System Active</strong></p>
+            <p>The database is experiencing a simulated failure. Our machine learning system is:</p>
+            <ul style="text-align: left; max-width: 600px; margin: 20px auto;">
+                <li>Analyzing the failure pattern</li>
+                <li>Predicting optimal recovery time</li>
+                <li>Executing learned recovery strategy</li>
+                <li>Learning from this event to improve</li>
+            </ul>
+            <p><em>Data will auto-recover in a few seconds. This demonstrates real ML learning!</em></p>
+            
+            <div style="margin: 30px auto; width: 300px; background: #ddd; height: 10px; border-radius: 5px; overflow: hidden;">
+                <div id="recoveryProgress" style="background: #28a745; height: 100%; width: 0%;"></div>
+            </div>
+            <p>ML Recovery Progress</p>
+        </div>
+        
+        <script>
+        // Animated recovery progress
+        let width = 0;
+        const bar = document.getElementById('recoveryProgress');
+        const interval = setInterval(() => {
+            width += 5;
+            bar.style.width = width + '%';
+            if (width >= 100) {
+                clearInterval(interval);
+                setTimeout(() => location.reload(), 1000);
+            }
+        }, 300);
+        </script>
+        {% endif %}
+        
+        <div style="margin-top: 40px; padding: 20px; background: #f8f9fa; border-radius: 5px;">
+            <p><strong>🤖 How ML Protects This Data:</strong></p>
+            <p>1. <strong>Anomaly Detection:</strong> Scikit-learn IsolationForest monitors access patterns</p>
+            <p>2. <strong>Recovery Prediction:</strong> RandomForest predicts optimal recovery strategies</p>
+            <p>3. <strong>RL Optimization:</strong> Reinforcement learning improves recovery over time</p>
+            <p>4. <strong>Continuous Learning:</strong> Each failure makes the system smarter</p>
+        </div>
+    </div>
+</body>
+</html>

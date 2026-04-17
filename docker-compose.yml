@@ -1,0 +1,74 @@
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: system_immune_db
+    hostname: db
+    networks:
+      - immune-net
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: immune_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d immune_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: 
+      context: ./backend
+    container_name: system_immune_backend
+    networks:
+      - immune-net
+    ports:
+      - "5000:5000"
+    environment:
+      DATABASE_URL: postgresql://admin:password@db:5432/immune_db
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  dashboard:
+    build: 
+      context: ./dashboard
+    container_name: system_immune_dashboard
+    networks:
+      - immune-net
+    ports:
+      - "5001:5001"
+    environment:
+      BACKEND_URL: http://backend:5000
+      DOCKER_HOST: unix:///var/run/docker.sock
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    depends_on:
+      - backend
+
+  ml_agent:
+    build:
+      context: ./ml_agent
+    container_name: system_immune_ml
+    networks:
+      - immune-net
+    environment:
+      BACKEND_URL: http://backend:5000
+      DOCKER_HOST: unix:///var/run/docker.sock
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    depends_on:
+      - dashboard
+
+networks:
+  immune-net:
+    driver: bridge
+
+volumes:
+  db_data:
